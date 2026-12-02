@@ -1,163 +1,85 @@
-
-"use client";
-import { useState } from "react";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import Image from "next/image";
 import Link from "next/link";
+import * as motion from "framer-motion/client";
+import { ArrowUpRight, Download } from "lucide-react";
 
-import { motion } from "framer-motion";
-import {
-  Mail,
-  ArrowUpRight,
-  Download,
-  Menu, 
-  X 
-} from "lucide-react";
-
+import { ScreenshotFrame } from "@/components/CaseStudy";
+import { ContactForm, HomeNavigation } from "@/components/HomeControls";
 import ProjectCard from "@/components/ProjectCard";
 
+const portraitDirectory = "images/hero";
+
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const portraitFile = ["portrait.jpg", "portrait.png", "portrait.webp"].find((file) =>
+    existsSync(path.join(process.cwd(), "public", portraitDirectory, file)),
+  );
   return (
     <main className="min-h-screen bg-[#09090b] text-white">
 
       {/* Navigation */}
-      <nav className="hidden md:flex items-center justify-between px-6 md:px-16 py-7 max-w-7xl mx-auto">
-
-{/* Mobile Menu Button */}
-<button
-  onClick={() => setMenuOpen(!menuOpen)}
-  className="md:hidden text-white"
-  aria-label="Toggle navigation menu"
-  aria-expanded={menuOpen}
->
-  {menuOpen ? <X size={26} /> : <Menu size={26} />}
-</button>
-
-
-{/* Mobile Navigation Menu */}
-{menuOpen && (
-  <div className="md:hidden absolute top-full left-0 w-full bg-[#09090b] border-t border-zinc-800 px-6 py-6 flex flex-col gap-6">
-    {[
-      { name: "About", href: "#about" },
-      { name: "Education", href: "#education" },
-      { name: "Skills", href: "#skills" },
-      { name: "Projects", href: "#projects" },
-      { name: "Contact", href: "#contact" },
-    ].map((item) => (
-      <a
-        key={item.name}
-        href={item.href}
-        onClick={() => setMenuOpen(false)}
-        className="text-zinc-300 hover:text-[#9C83EE] transition"
-      >
-        {item.name}
-      </a>
-    ))}
-  </div>
-)}
-
-        <h1 className="text-lg font-semibold tracking-tight">
-          TD<span className="text-[#9C83EE]">.</span>
-        </h1>
-
-        <div className="flex gap-6 text-sm text-zinc-400">
-  <a href="#about" className="hover:text-[#9C83EE] transition">
-    About
-  </a>
-
-  <a href="#education" className="hover:text-[#9C83EE] transition">
-    Education
-  </a>
-
-  <a href="#skills" className="hover:text-[#9C83EE] transition">
-    Skills
-  </a>
-
-  <a href="#projects" className="hover:text-[#9C83EE] transition">
-    Projects
-  </a>
-
-  <a href="#contact" className="hover:text-[#9C83EE] transition">
-    Contact
-  </a>
-        </div>
-      </nav>
+      <HomeNavigation />
 
       {/* Hero */}
-      <section className="max-w-7xl mx-auto px-6 md:px-16 min-h-[75vh] flex flex-col justify-center">
+      <section className="mx-auto flex min-h-[75vh] max-w-7xl flex-col justify-center px-6 py-14 md:px-16">
 
         <motion.div
+          className={portraitFile ? "grid items-center gap-10 md:grid-cols-2 lg:gap-16" : undefined}
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <p className="text-[#9C83EE] text-sm mb-6 tracking-widest uppercase">
-            Hello, I'm
-          </p>
+          <div>
+            <p className="text-[#9C83EE] text-sm mb-6 tracking-widest uppercase">
+              Hello, I&apos;m
+            </p>
 
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-tight">
-            Thinley
-            <br />
-            Dhendup<span className="text-[#9C83EE]">.</span>
-          </h2>
+            <h2 className="text-5xl font-bold leading-tight tracking-tight md:text-6xl lg:text-7xl xl:text-8xl">
+              Thinley
+              <br />
+              Dhendup<span className="text-[#9C83EE]">.</span>
+            </h2>
 
-          <p className="text-zinc-400 text-lg md:text-xl mt-8 max-w-xl leading-relaxed">
-            A Computer Science student passionate about
-            technology, software development, and building
-            meaningful digital experiences.
-          </p>
+            <p className="text-zinc-400 text-lg md:text-xl mt-8 max-w-xl leading-relaxed">
+              A Computer Science student passionate about
+              technology, software development, and building
+              meaningful digital experiences.
+            </p>
 
-          {/* Buttons */}
-          <div className="flex flex-wrap gap-4 mt-10">
-            <a
-              href="#projects"
-              className="flex items-center gap-2 bg-white text-black px-6 py-3 rounded-full text-sm font-medium hover:bg-[#9C83EE] hover:text-white transition"
-            >
-              Explore my work
-              <ArrowUpRight size={17} />
-            </a>
+            {/* Buttons */}
+            <div className="flex flex-wrap gap-4 mt-10">
+              <a
+                href="#projects"
+                className="flex items-center gap-2 bg-white text-black px-6 py-3 rounded-full text-sm font-medium hover:bg-[#9C83EE] hover:text-white transition"
+              >
+                Explore my work
+                <ArrowUpRight size={17} />
+              </a>
 
-            <a
-              href="/cv.pdf"
-              download
-              className="flex items-center gap-2 border border-zinc-700 px-6 py-3 rounded-full text-sm hover:border-[#9C83EE] transition"
-            >
-              Download CV
-              <Download size={17} />
-            </a>
+              <a
+                href="/Thinley_Dhendup_CV.docx"
+                download
+                className="flex items-center gap-2 border border-zinc-700 px-6 py-3 rounded-full text-sm hover:border-[#9C83EE] transition"
+              >
+                Download CV (Word)
+                <Download size={17} />
+              </a>
+            </div>
           </div>
 
-          {/* Social links */}
-         <div className="flex gap-6 mt-16 text-zinc-500">
-
-  <a
-    href="https://github.com/"
-    target="_blank"
-    rel="noreferrer"
-    aria-label="GitHub"
-    className="hover:text-white transition font-bold text-sm"
-  >
-    GH
-  </a>
-
-  <a
-    href="https://linkedin.com/"
-    target="_blank"
-    rel="noreferrer"
-    aria-label="LinkedIn"
-    className="hover:text-white transition font-bold text-sm"
-  >
-    in
-  </a>
-
-  <a
-    href="mailto:your-email@example.com"
-    aria-label="Email"
-    className="hover:text-white transition"
-  >
-    <Mail size={22} />
-  </a>
-
-</div>
+          {portraitFile && (
+            <ScreenshotFrame>
+              <Image
+                src={`/${portraitDirectory}/${portraitFile}`}
+                alt="Thinley Dhendup"
+                fill
+                loading="eager"
+                sizes="(min-width: 1280px) 544px, (min-width: 768px) 50vw, calc(100vw - 48px)"
+                className="object-contain"
+              />
+            </ScreenshotFrame>
+          )}
         </motion.div>
       </section>
 
@@ -180,19 +102,19 @@ export default function Home() {
 
     <div className="space-y-5 text-zinc-400 leading-relaxed">
       <p>
-        I'm a Computer Science student with a passion for technology,
+        I&apos;m a Computer Science student with a passion for technology,
         software development, and exploring how technology can solve
         real-world problems.
       </p>
 
       <p>
         My interests include blockchain technology, web development,
-        and building interactive applications. I enjoy learning new
+        and building out-of-the-box applications. I enjoy learning new
         technologies and turning ideas into practical projects.
       </p>
 
       <p>
-        I'm always looking for opportunities to expand my knowledge,
+        I&apos;m always looking for opportunities to expand my knowledge,
         improve my skills, and take on new challenges.
       </p>
     </div>
@@ -211,7 +133,7 @@ export default function Home() {
   <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
     <div>
       <h3 className="text-xl font-semibold">
-        Bachelor's Degree in Computer Science with Blockchain Specialization
+        Bachelor&apos;s Degree in Computer Science with Blockchain Specialization
       </h3>
 
       <p className="text-zinc-400 mt-2">
@@ -220,7 +142,7 @@ export default function Home() {
     </div>
 
     <p className="text-sm text-zinc-500">
-      Summer 2023 - Summer 2027
+      Summer 2023 - Present
     </p>
   </div>
 </section>
@@ -241,7 +163,7 @@ export default function Home() {
   </h2>
 
   <p className="text-zinc-400 max-w-xl mb-12">
-    Technologies and tools I've explored throughout
+    Technologies and tools I&apos;ve explored throughout
     my journey in software development.
   </p>
 
@@ -307,10 +229,10 @@ export default function Home() {
 
   <div className="mb-12">
     <h2 className="text-3xl md:text-4xl font-semibold">
-      Things I've built.
+      Things I&apos;ve built.
     </h2>
     <p className="text-zinc-400 mt-4 max-w-xl">
-      A collection of projects and ideas I've explored
+      A collection of projects and ideas I&apos;ve explored
       throughout my development journey.
     </p>
   </div>
@@ -358,44 +280,16 @@ export default function Home() {
   <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
     <div>
       <h2 className="text-3xl md:text-5xl font-semibold leading-tight">
-        Let's build something together.
+        Let&apos;s build something together.
       </h2>
 
       <p className="text-zinc-400 mt-6 leading-relaxed max-w-md">
         Have a project in mind, an opportunity, or simply want to connect?
-        Feel free to reach out. I'm always open to interesting conversations.
+        Feel free to reach out. I&apos;m always open to interesting conversations.
       </p>
     </div>
 
-    <div className="flex flex-col justify-center gap-6">
-      <a
-        href="mailto:YOUR_EMAIL@example.com"
-        className="group flex justify-between items-center border-b border-zinc-800 pb-4 hover:border-[#9C83EE] transition"
-      >
-        <span className="text-lg">Email me</span>
-        <span className="text-[#9C83EE]">↗</span>
-      </a>
-
-      <a
-        href="YOUR_LINKEDIN_URL"
-        target="_blank"
-        rel="noreferrer"
-        className="group flex justify-between items-center border-b border-zinc-800 pb-4 hover:border-[#9C83EE] transition"
-      >
-        <span className="text-lg">LinkedIn</span>
-        <span className="text-[#9C83EE]">↗</span>
-      </a>
-
-      <a
-        href="YOUR_GITHUB_URL"
-        target="_blank"
-        rel="noreferrer"
-        className="group flex justify-between items-center border-b border-zinc-800 pb-4 hover:border-[#9C83EE] transition"
-      >
-        <span className="text-lg">GitHub</span>
-        <span className="text-[#9C83EE]">↗</span>
-      </a>
-    </div>
+    <ContactForm />
   </div>
 </section>
 

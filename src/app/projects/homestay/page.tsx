@@ -46,9 +46,9 @@ const nextSteps = [
 
 const prototypeScreens: Screenshot[] = [
   ["home.png", "Home Page", "Bhutan Homestays landing page with an entry point to search for stays"],
-  ["search-results.png", "Search Results", "Homestay results with filters for region, price, and amenities"],
+  ["host-details.png", "Host Details", "Page with comprehensive information about a host and their homestay"],
   ["listing.png", "Homestay Listing", "Listing with photos, host information, and a booking request action"],
-  ["booking-request.png", "Booking Request", "Form for sending a stay request to a host"],
+  ["booking-setup.png", "Service Setup", "Form for setting up a property as a homestay with details about rooms, meals, and availability"],
 ];
 
 export default function HomestayCaseStudy() {

@@ -153,6 +153,14 @@ export function CaseStudyCopy({ title, children }: { title: string; children: Re
   );
 }
 
+export function ScreenshotFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="relative aspect-[8/5] overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
+      {children}
+    </div>
+  );
+}
+
 export function ScreenshotGallery({
   project,
   screens,
@@ -176,7 +184,7 @@ export function ScreenshotGallery({
     <div className="mt-10 grid gap-8 md:grid-cols-2">
       {availableScreens.map(({ src, caption, alt, available }) => (
         <figure key={src}>
-          <div className="relative aspect-[8/5] overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
+          <ScreenshotFrame>
             {available ? (
               <Image
                 src={src}
@@ -188,7 +196,7 @@ export function ScreenshotGallery({
             ) : (
               <p className="grid h-full place-items-center text-sm text-zinc-400">Screenshot pending</p>
             )}
-          </div>
+          </ScreenshotFrame>
           <figcaption className="mt-4 text-sm text-zinc-400">{caption}</figcaption>
         </figure>
       ))}

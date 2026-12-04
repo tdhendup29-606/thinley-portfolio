@@ -64,7 +64,53 @@ export default function OnChainWalletProfilerCaseStudy() {
         </div>
       </CaseStudySection>
 
-      <CaseStudySection id="takeaways" number="02" title="Outcome & Next Steps">
+      <CaseStudySection id="research" number="02" title="Understanding the User">
+        <div className="grid gap-12 md:grid-cols-2">
+          <CaseStudyCopy title="Target Users">
+            Investors need a quick read on holdings and fund flows. Traders
+            need to see what a wallet traded and when. Security specialists
+            need to trace activity through counterparties and protocol
+            interactions, with enough evidence to assess each flagged signal.
+          </CaseStudyCopy>
+          <CaseStudyCopy title="Research & Requirements">
+            Our team gathered feedback from Nansen during project discussions
+            and reviews. We examined what transaction records, token transfers,
+            and protocol interactions could tell us about a wallet. That work
+            shaped two requirements for the dashboard: summarize activity for
+            a quick review and show which measurements support each result.
+          </CaseStudyCopy>
+        </div>
+      </CaseStudySection>
+
+      <CaseStudySection id="design-challenges" number="03" title="Design Challenges">
+        <div className="grid gap-12 md:grid-cols-2">
+          <CaseStudyCopy title="Making Transaction History Scannable">
+            A long transaction list makes it hard to spot busy periods or
+            recurring patterns. I built an activity heatmap for a quick view
+            of daily activity and placed the transaction history below it so
+            reviewers could inspect individual events.
+          </CaseStudyCopy>
+          <CaseStudyCopy title="Organizing a Dense Dashboard">
+            Reviewers arrive with different questions. I built a tabbed
+            dashboard with a wallet overview and dedicated views for balances,
+            activity, token movements, fund flows, and protocol usage.
+          </CaseStudyCopy>
+          <CaseStudyCopy title="Explaining Profile Classifications">
+            A profile label gives reviewers a starting point. The Profile
+            Evidence view pairs each classification rule with the values used
+            to assess it, so reviewers can see why the wallet received its
+            result.
+          </CaseStudyCopy>
+          <CaseStudyCopy title="Showing Gaps in the Data">
+            Missing inputs can leave a rule unassessable. The interface
+            shows data coverage and identifies missing inputs so reviewers can
+            distinguish an unassessable rule from one that was evaluated and
+            found unmet.
+          </CaseStudyCopy>
+        </div>
+      </CaseStudySection>
+
+      <CaseStudySection id="takeaways" number="04" title="Outcome & Next Steps">
         <div className="grid gap-12 md:grid-cols-2">
           <CaseStudyCopy title="What We Built">
             The MVP connects wallet lookup to a tabbed dashboard for balances,
@@ -81,7 +127,7 @@ export default function OnChainWalletProfilerCaseStudy() {
         </div>
       </CaseStudySection>
 
-      <CaseStudySection id="prototype" number="03" title="High-Fidelity Prototype">
+      <CaseStudySection id="prototype" number="05" title="High-Fidelity Prototype">
         <p className="max-w-2xl leading-relaxed text-zinc-400">
           The final interface takes reviewers from wallet lookup to a summary
           of activity, then into the evidence behind the wallet’s profile.
